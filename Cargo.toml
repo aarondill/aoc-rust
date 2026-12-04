@@ -1,10 +1,6 @@
 [workspace]
-members = ["aoc-2025", "aoc-2024"]
-default-members = ["aoc-2025"]
+members = ["aoc-2025", "aoc-2024", "aoc-2026"]
 resolver = "3"
-
-[workspace.package]
-edition = "2024"
 
 [workspace.dependencies]
 aoc-runner = "0.3.0"
