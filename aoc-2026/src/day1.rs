@@ -43,11 +43,11 @@ mod tests {
 43
 76";
     #[test]
-    fn test_part1() {
-        assert_eq!(part1(&parse(INPUT)), 186276);
+    fn part1() {
+        assert_eq!(super::part1(&parse(INPUT)), 186276);
     }
     #[test]
-    fn test_part2() {
-        assert_eq!(part2(&parse(INPUT)), 193050);
+    fn part2() {
+        assert_eq!(super::part2(&parse(INPUT)), 193050);
     }
 }

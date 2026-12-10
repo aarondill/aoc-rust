@@ -68,36 +68,36 @@ fn part2(input: &Input) -> u64 {
 mod tests {
     use super::*;
     #[test]
-    fn test_part1_1() {
-        assert_eq!(part1(&parse("obbvb")), 16);
+    fn part1_1() {
+        assert_eq!(super::part1(&parse("obbvb")), 16);
     }
     #[test]
-    fn test_part1_2() {
-        assert_eq!(part1(&parse("roygbv")), 11);
+    fn part1_2() {
+        assert_eq!(super::part1(&parse("roygbv")), 11);
     }
     #[test]
-    fn test_part1_3() {
-        assert_eq!(part1(&parse("vbgyor")), 30);
+    fn part1_3() {
+        assert_eq!(super::part1(&parse("vbgyor")), 30);
     }
     #[test]
-    fn test_part1_4() {
-        assert_eq!(part1(&parse("vvvvvv")), 35);
+    fn part1_4() {
+        assert_eq!(super::part1(&parse("vvvvvv")), 35);
     }
 
     #[test]
-    fn test_part2_1() {
-        assert_eq!(part2(&parse("rybryb")), 32);
+    fn part2_1() {
+        assert_eq!(super::part2(&parse("rybryb")), 32);
     }
     #[test]
-    fn test_part2_2() {
-        assert_eq!(part2(&parse("vrvbvg")), 33);
+    fn part2_2() {
+        assert_eq!(super::part2(&parse("vrvbvg")), 33);
     }
     #[test]
-    fn test_part2_3() {
-        assert_eq!(part2(&parse("groovyyoyo")), 55);
+    fn part2_3() {
+        assert_eq!(super::part2(&parse("groovyyoyo")), 55);
     }
     #[test]
-    fn test_part2_4() {
-        assert_eq!(part2(&parse("roygbvroygbvroygbv")), 103);
+    fn part2_4() {
+        assert_eq!(super::part2(&parse("roygbvroygbvroygbv")), 103);
     }
 }

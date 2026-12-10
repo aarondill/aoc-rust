@@ -61,7 +61,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_part1_1() {
+    fn part1_1() {
         let input = "#...#
 .....
 .....
@@ -70,7 +70,7 @@ mod tests {
         assert_eq!(part1(&parse(input)), 1);
     }
     #[test]
-    fn test_part1_2() {
+    fn part1_2() {
         const INPUT: &str = "#...#..
 .......
 ..#...#
@@ -81,7 +81,7 @@ mod tests {
         assert_eq!(part1(&parse(INPUT)), 2);
     }
     #[test]
-    fn test_part1_3() {
+    fn part1_3() {
         const INPUT: &str = "#.#.#
 .....
 #.#.#
@@ -90,7 +90,7 @@ mod tests {
         assert_eq!(part1(&parse(INPUT)), 5);
     }
     #[test]
-    fn test_part1_4() {
+    fn part1_4() {
         const INPUT: &str = "#####
 #####
 #####
@@ -100,7 +100,7 @@ mod tests {
     }
 
     #[test]
-    fn test_part2_1() {
+    fn part2_1() {
         let input = "#...#
 .....
 .....
@@ -109,7 +109,7 @@ mod tests {
         assert_eq!(part2(&parse(input)), 1);
     }
     #[test]
-    fn test_part2_2() {
+    fn part2_2() {
         const INPUT: &str = "#..#..#
 .......
 .......
@@ -120,7 +120,7 @@ mod tests {
         assert_eq!(part2(&parse(INPUT)), 6);
     }
     #[test]
-    fn test_part2_3() {
+    fn part2_3() {
         const INPUT: &str = "#.###
 .##.#
 ##.##
@@ -129,7 +129,7 @@ mod tests {
         assert_eq!(part2(&parse(INPUT)), 5);
     }
     #[test]
-    fn test_part2_4() {
+    fn part2_4() {
         const INPUT: &str = "#######
 #######
 #######
