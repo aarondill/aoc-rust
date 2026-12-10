@@ -1,5 +1,5 @@
 use std::collections::HashSet;
-use std::num::{NonZero, NonZeroUsize};
+use std::num::NonZero;
 use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -65,7 +65,7 @@ fn solve(buttons: &[Button], max_ops: Option<NonZero<usize>>) -> u64 {
     let mut seen = HashSet::new();
     let mut stack = Vec::new();
     stack.push((0, buttons.iter(), 0usize));
-    while let Some((val, mut iter, applied)) = (stack.pop()) {
+    while let Some((val, mut iter, applied)) = stack.pop() {
         let Some(b) = iter.next() else {
             continue;
         };
