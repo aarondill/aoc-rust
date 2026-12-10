@@ -1,4 +1,5 @@
 use std::collections::HashSet;
+use std::num::{NonZero, NonZeroUsize};
 use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -60,49 +61,37 @@ fn parse(input: &str) -> Input {
     input.split_whitespace().map(Button::from_str).map(Result::unwrap).collect()
 }
 
-#[aoc(day5, part1)]
-fn part1(input: &Input) -> u64 {
+fn solve(buttons: &[Button], max_ops: Option<NonZero<usize>>) -> u64 {
     let mut seen = HashSet::new();
-    let num = 0;
-    for a in input {
-        let num = a.apply(num);
-        seen.insert(num);
-        for b in input {
-            let num = b.apply(num);
-            seen.insert(num);
-            for c in input {
-                let num = c.apply(num);
-                seen.insert(num);
-            }
-        }
-    }
-    // dbg!(input, &seen);
-    seen.iter().sum()
-}
-
-fn p2_recur(val: u64, buttons: &[Button], seen: &mut HashSet<u64>) {
     let mut stack = Vec::new();
-    stack.push((val, buttons.iter()));
-    while let Some((val, mut iter)) = (stack.pop()) {
+    stack.push((0, buttons.iter(), 0usize));
+    while let Some((val, mut iter, applied)) = (stack.pop()) {
         let Some(b) = iter.next() else {
             continue;
         };
-        stack.push((val, iter)); // put next iter on stack
+        stack.push((val, iter, applied)); // put next iter on stack
         let val = b.apply(val);
+        let applied = applied + 1;
         if val != 0 && val.ilog10() >= 4 {
             // note, since round down, only <log4 okay
             continue;
         }
-        if seen.insert(val) {
-            stack.push((val, buttons.iter())); // put new iteration on stack
+        // check that it's new and that we won't exceed depth
+        if seen.insert(val) && applied < max_ops.map_or(usize::MAX, NonZero::get) {
+            stack.push((val, buttons.iter(), applied)); // put new iteration on stack
         }
     }
+    seen.iter().sum()
 }
+
+#[aoc(day5, part1)]
+fn part1(input: &Input) -> u64 {
+    solve(input, NonZero::new(3))
+}
+
 #[aoc(day5, part2)]
 fn part2(input: &Input) -> u64 {
-    let mut seen = HashSet::new();
-    p2_recur(0, input, &mut seen);
-    seen.iter().sum()
+    solve(input, None)
 }
 
 #[cfg(test)]
