@@ -11,3 +11,4 @@ aoc-runner = { workspace = true }
 aoc-runner-derive = { workspace = true }
 grid = { workspace = true }
 itertools = { workspace = true }
+petgraph = "0.8.3"
